@@ -1,0 +1,671 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>scrThread Class Methods</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element27">
+scrThread Class Methods</div>
+<div class="Element28">
+<a href="rage__scrThread.html">scrThread Class</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element14">
+Methods</div>
+<div class="Element11">
+<div class="Element10">
+<div class="Element212">
+<div class="TableDiv">
+<table cellspacing="0" class="Table0">
+<tr>
+<td class="Element200" valign="top" width="50%">
+<div class="Element201">
+Method&nbsp;</div></td><td class="Element204" valign="top" width="50%">
+<div class="Element205">
+Description&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__AddThreadStack@int@int.html">AddThreadStack</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Allocate thread stacks of a particular size. There are always twice as many possible thread stacks as there are threads in the system, although they do not all have to get allocated.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__AddToConsoleOutputTime@float.html">AddToConsoleOutputTime</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__AllocateStack@int.html">AllocateStack</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__AllocateThreads@int@int.html">AllocateThreads</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Reserve space for fixed number of threads&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__CancelWait.html">CancelWait</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Cancel any pending wait in this thread (assuming it has already started)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__CaptureStackTrace@int__@int.html">CaptureStackTrace</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__CheckStackAvailability@int.html">CheckStackAvailability</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Continue.html">Continue</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Continue after setting a breakpoint&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__CreateThread@const_char__@const_void__@int@int.html">CreateThread</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Create a new thread attached to the particular program ID.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__DefaultPrintFn@const_char_@___.html">DefaultPrintFn</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Disassemble@char__@scrProgramId@int.html">Disassemble</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Disassemble the virtual machine code for the specied program at the specified address&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__DisassembleInsn@char__@const_scrProgram__@u32.html">DisassembleInsn</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__DisplayProfileData@void__displayfbool_severe,const_char_,___.html">DisplayProfileData</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+this dumps to display (via callback below), doesn't reset counters.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__DisplayProfileOverview@void__displayfbool_severe,const_char_,___.html">DisplayProfileOverview</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__DumpArrayInfo@scrValue__.html">DumpArrayInfo</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Internal debugging function.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""><img src="indicator_virtual.gif" border="0" alt=""> <a href="rage__scrThread__DumpState@void__printerconst_char__fmt,___.html">DumpState</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Dumps thread state to console (program counter, stack contents, etc)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Exec@scrProgram__@unsigned.html">Exec</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__ExecuteNetworkCommand@u32@int@scrValue__.html">ExecuteNetworkCommand</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Execute a native command directly (for networking use)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Fault@int@const_char__.html">Fault</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetAbortReason@const.html">GetAbortReason</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetActiveThread.html">GetActiveThread</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns the currently executing thread, if any.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetArgs@const.html">GetArgs</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetArgsSize@const.html">GetArgsSize</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetCmdFromName@const_char__.html">GetCmdFromName</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetConsoleOutputTime@const.html">GetConsoleOutputTime</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetCurrentCmdName.html">GetCurrentCmdName</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetGlobal@int.html">GetGlobal</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Retrieves global variable at specified offset. Used by debugger.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetGlobalVariableAddress@int.html">GetGlobalVariableAddress</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns the address of the global variable&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetGlobalVariableCount.html">GetGlobalVariableCount</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetGlobalVariableType@int.html">GetGlobalVariableType</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns the type of a global variable&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetInstructionSize@const_scrProgram_@int.html">GetInstructionSize</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetInstructionsUsed@const.html">GetInstructionsUsed</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetLocal@int.html">GetLocal</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Retrieves local variable at specified offset. Used by debugger.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetMaxStackUse@const.html">GetMaxStackUse</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetProgram@const.html">GetProgram</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns program currently attached to this thread.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetProgramCounter@int@const.html">GetProgramCounter</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns program counter value for the specified (zero-based) stack level, or -1 if it doesn't exist.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetScriptName.html">GetScriptName</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Get the filename of the script that this thread is running&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetScriptThreads.html">GetScriptThreads</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Used in AutoGPUCapture for script timing.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetSerializedState.html">GetSerializedState</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetSerializedStateSize@const.html">GetSerializedStateSize</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetStack@const.html">GetStack</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetStackSize@const.html">GetStackSize</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetStackSummary@int__@int__.html">GetStackSummary</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetState@const.html">GetState</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns current VM state&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetStatic@int.html">GetStatic</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Retrieves static variable at specified offset. Used by debugger.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetThread@scrThreadId.html">GetThread</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Returns a pointer to a thread given a thread identifier&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetThreadByIndex@int.html">GetThreadByIndex</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetThreadCount.html">GetThreadCount</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetThreadId@const.html">GetThreadId</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Access a thread's own id for reflexivity&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetThreadPriority@const.html">GetThreadPriority</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetTimeStep.html">GetTimeStep</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Retrieve the current script timestep&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetTimeStepUnwarped.html">GetTimeStepUnwarped</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Retrieve the current script unwarped timestep&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetTotalStackSize@const.html">GetTotalStackSize</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__GetUpdateTime@const.html">GetUpdateTime</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__HasBreakpoint@int@bool__.html">HasBreakpoint</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Indicates if there is any type of breakpoint at the specified address.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__InitClass.html">InitClass</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Initialize command hash table&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__IsProfilingEnabled.html">IsProfilingEnabled</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__IsValidGlobal@scrValue__.html">IsValidGlobal</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Allows code to validate that a reference lies in the global data section&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__IsValidReference@scrValue__.html">IsValidReference</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__IsValidStatic@scrValue__.html">IsValidStatic</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Allows code to validate that a reference lies in the static data section&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""><img src="indicator_virtual.gif" border="0" alt=""> <a href="rage__scrThread__Kill.html">Kill</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Virtual entry point called by <a href="rage__scrThread__KillAllThreads.html">KillAllThreads</a> on each thread.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__KillAllThreads.html">KillAllThreads</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Kills all running threads&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__KillThread@scrThread_.html">KillThread</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Removes a thread from the active thread list, deletes the program the thread was running&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__LoadGlobalVariableInfo@const_char__.html">LoadGlobalVariableInfo</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Loads global variable information&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__LookupCommandSignature@u32.html">LookupCommandSignature</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__LookupGlobalVariable@const_char__.html">LookupGlobalVariable</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Look up a global variable by name&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Pause.html">Pause</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Pause execution&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Popf.html">Popf</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Popi.html">Popi</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Popr.html">Popr</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__PrePrintStackTrace.html">PrePrintStackTrace</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Our sysStack::PrePrintStackTrace() function that prints the stack track for the currently executing thread.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__PrintStackTrace@void__printFnconst_char__fmt,___.html">PrintStackTrace</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Pushf@float.html">Pushf</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Pushi@int.html">Pushi</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Pushr@scrValue__.html">Pushr</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__RegisterBuiltinCommands.html">RegisterBuiltinCommands</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Register all built-in commands (TIMERA, TIMERB, WAIT, etc)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__RegisterCommand@const_char__@void__handlerInfo_.html">RegisterCommand</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__RegisterCommandAndSignature@u32@void__handlerInfo_@scrSignature.html">RegisterCommandAndSignature</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""><img src="indicator_virtual.gif" border="0" alt=""> <a href="rage__scrThread__Reset@scrProgramId@const_void__@int.html">Reset</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Reset the thread to a runnable state at the top of the current program and copy initial values of all statics in from the program.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__ResetProfileData.html">ResetProfileData</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__ResetTimer.html">ResetTimer</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""><img src="indicator_virtual.gif" border="0" alt=""> <a href="rage__scrThread__Run@int.html">Run</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Execute script instructions.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetBreakpoint@int@bool@bool.html">SetBreakpoint</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Sets or unsets a local breakpoint at the specified address&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetDebugBreakpointCallback@ThreadBreakpointFunc.html">SetDebugBreakpointCallback</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Allow the script debugger to register a breakpoint callback&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetDebugFaultHandler@FaultHandlerFunc.html">SetDebugFaultHandler</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Allow the script debugger to register an exception handler&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetFaultOnFunc@const_char__@bool@bool.html">SetFaultOnFunc</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetIsPaused@bool.html">SetIsPaused</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Set whether the game is paused to be used by WAITUNPAUSED.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetPrintStackPrefix@const_char_.html">SetPrintStackPrefix</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetStepRegion@int@int.html">SetStepRegion</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Tells the thread to go into the halt state when the program counter leaves the half-open interval [minPc,maxPc). This is used to step to the next source line.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetThreadBlockState@bool.html">SetThreadBlockState</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Sets current thread state to BLOCKED or RUNNING (but only if it was already BLOCKED or RUNNING)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetThreadPriority@int.html">SetThreadPriority</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetTimerA@int.html">SetTimerA</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetTimerB@int.html">SetTimerB</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetTimeStep@float.html">SetTimeStep</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Set the time step value returned by the <a href="TIMESTEP.html">TIMESTEP</a> script function and used by WAIT.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetTimeStepUnwarped@float.html">SetTimeStepUnwarped</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Set the time step value returned by the TIMESTEPUNWARPED script function and used by WAITUNWARPED.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SetUpdateTimersWhenPaused@bool.html">SetUpdateTimersWhenPaused</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Set whether the script timers (TIMERA and TIMERB) should update when the IsPaused flag is set (true) or whether they should pause (false). DOES NOT affect WAIT (at the moment)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__ShutdownClass.html">ShutdownClass</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Free all memory allocated by <a href="rage__scrThread__InitClass.html">InitClass</a>&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__StartNewScript@Info__.html">StartNewScript</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__StartNewScriptWithArgs@Info__.html">StartNewScriptWithArgs</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__SwapForPlatform@scrProgram__.html">SwapForPlatform</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Prepares a script for execution (or resourcing) on target platform.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Throw@int.html">Throw</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Simulate the THROW command from C++ code. Cannot be called within a NATIVE function on the currently executing script.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TimerA.html">TimerA</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TimerB.html">TimerB</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TimeStep.html">TimeStep</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TimeStepUnwarped.html">TimeStepUnwarped</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TLS@int.html">TLS</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Access thread-local storage; intended for blocking native functions to use to preserve state. The state should only be valid&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__TLSMaxCount@const.html">TLSMaxCount</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Gets the max amount of local storage spaces&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Topf.html">Topf</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Topi.html">Topi</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Topr.html">Topr</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""><img src="indicator_virtual.gif" border="0" alt=""> <a href="rage__scrThread__Update@int.html">Update</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Update TIMERA and TIMERB values and then call <a href="rage__scrThread__Run@int.html">Run</a>.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__UpdateAll@int.html">UpdateAll</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Updates all active script threads&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Validate@scrProgram__.html">Validate</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Scans the program code and makes sure that all native function calls are registered. Also replaces hashcodes of opcodes with actual function pointers for speed.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__Wait@Info__.html">Wait</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__WaitUnpaused@Info__.html">WaitUnpaused</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<img src="indicator_protected.gif" border="0" alt=""><img src="indicator_method.gif" border="0" alt=""> <a href="rage__scrThread__WaitUnwarped@Info__.html">WaitUnwarped</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+&nbsp;</div></td></tr></table></div></div>
+</div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

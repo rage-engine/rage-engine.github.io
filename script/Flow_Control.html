@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Flow Control</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Flow Control</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+Basic decision making is done with the IF statement. </p><div class="Element13"><div class="Element12"><pre class="Element12">IF expr
+  // if expr true
+ENDIF
+
+IF expr
+  // if expr true
+ELSE
+  // if expr not true
+ENDIF
+
+IF expr
+  // if expr true
+ELIF expr2
+  // if expr not true but expr2 is true
+ELIF expr3
+  // if neither expr nor expr2 true but expr3 is true
+ELSE
+  // none of expr, expr2, or expr3 are true
+ENDIF
+</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+There are three different looping constructs: </p><div class="Element13"><div class="Element12"><pre class="Element12">WHILE expr
+  // do something while expression is true
+ENDWHILE</pre></div></div>
+<p class="Element10">
+Note that a WHILE statement may not execute even once if the initial value of the expression turns out to be false.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">REPEAT count varname
+  // do something 'count ' times
+ENDREPEAT</pre></div></div>
+<p class="Element10">
+The REPEAT statement accepts count and a variable name. The variable is initialized to zero and counts up until it reaches the value, which must be an integer literal or constant.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">FOR varname = start TO finish
+  // do something
+ENDFOR</pre></div></div>
+<p class="Element10">
+The FOR statement assigns varname to the value of start. While start is less than or equal to finish, it runs the body of the loop. After every iteration, it adds one to start and checks again. Note that finish is re-evaluated on every loop iteration so it may lead to unexpected behavior if it depends on something changing in the loop itself. </p><div class="Element13"><div class="Element12"><pre class="Element12">FOR varname = start TO finish STEP value
+  // do something
+ENDFOR</pre></div></div>
+<p class="Element10">
+This form is similar, except that you can count by something other than one. You can also count backwards with a negative STEP value, in which case the loop continues as long as varname is greater than or equal to finish. The step value must be a nonzero constant integer.&nbsp;</p>
+<p class="Element10">
+The next flow control construct is the SWITCH statement. </p><div class="Element13"><div class="Element12"><pre class="Element12">SWITCH expr
+  CASE 1  // Do something
+    BREAK // Skip to ENDSWITCH
+  CASE 2  // Do something else
+          // ... and fall through
+    FALLTHRU
+  CASE 3  // Do another thing
+    BREAK
+  DEFAULT // Go here if no other values matched
+ENDSWITCH</pre></div></div>
+<p class="Element10">
+The expression must evaluate to an integer; CASE labels must be expressions that evaluate to integer constants (including enumerants and the HASH operator). If the SWITCH expression is an integer, all case statements must also evaluate to integers. If the SWITCH expression is an enumerant, all case statements must evaluate to enumerants of that exact type.&nbsp;</p>
+<p class="Element10">
+You generally shouldn't declare variables within SWITCH statements, particularly at the top before the first CASE, which used to work but is now prohibited. Variables declared after CASE labels will not be usable in later CASE blocks when translated to C++ code, and therefore should be avoided.&nbsp;</p>
+<p class="Element10">
+The BREAK statement allows you to jump to the enclosing ENDSWITCH; otherwise  flow will fall through any other CASE labels. The DEFAULT label, if present, is used as a catch-all if the expression didn't match any values. You can nest SWITCH statements very deep if you really want to, but that could get really confusing quickly.&nbsp;</p>
+<p class="Element10">
+The FALLTHRU statement informs the compiler that you really did mean to fall off the end of one CASE block into the next one; if the compiler will warn if it sees a block that doesn't end in a BREAK, FALLTHRU, EXIT, or RETURN statement. Its error checking isn't perfect, so it can be confused by nested blocks like an IF / ENDIF where both branches end in a RETURN -- in that case it will still want to see a BREAK statement after the IF block.&nbsp;</p>
+<p class="Element10">
+The next flow control is the RETURN statement, which simply exits the current function, returning a value to the caller: </p><div class="Element13"><div class="Element12"><pre class="Element12">RETURN N+1</pre></div></div>
+<p class="Element10">
+The compiler will issue an error if it discovers any code paths out of a function that are missing a RETURN statement. In rare cases you may have to add an extra return statement to satisfy it.&nbsp;</p>
+<p class="Element10">
+The final flow control is the EXIT statement, which simply exits the current script or procedure.  </p><div class="Element13"><div class="Element12"><pre class="Element12">EXIT</pre></div></div>
+</div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Flow Control%0ATitle: Flow Control');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

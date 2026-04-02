@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Topics</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element27">
+Topics</div>
+<div class="Element28">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element14">
+Topics</div>
+<div class="Element11">
+<div class="Element10">
+<div class="Element212">
+<div class="TableDiv">
+<table cellspacing="0" class="Table0">
+<tr>
+<td class="Element200" valign="top" width="50%">
+<div class="Element201">
+Topic&nbsp;</div></td><td class="Element204" valign="top" width="50%">
+<div class="Element205">
+Description&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Comments.html">Comments</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+You can do comments to end-of-line with //. You can bracket multi-line comments in /* and */.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Variable_Declarations.html">Variable Declarations</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Note that our lexer is not case-sensitive. You can use GET_ACTOR_POSITION or get_actor_position interchangeably.<br>All variable declarations must start with a typename. The common typenames are:&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Constant_Declarations.html">Constant Declarations</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+You can introduce new constants into the language via the CONST_INT and CONST_FLOAT directives. CONST_INT variables in particular can be used anywhere the compiler wants a constant integer, even in CASE labels and array size declarations. You cannot declare more than one constant at a time. &nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Preprocessor.html">Preprocessor</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+There is a very crude preprocessor in the script compiler. It understands #ifdef/#endif and #ifndef/#endif blocks. They may not currently be nested, and #else is not supported either. They check if the symbol (of any type) is defined. The intended use is to allow a crude form of inheritance; you can place a standard event loop in a header file, and you can put default implementations of functions that the user may have overridden (explicitly defined themselves prior to inclusion) within #ifndef blocks.<br>#if is also supported, and differs in that it will issue an error if it doesn't understand the symbol. This is to catch typos where possible. You can also apply the NOT operator to the symbol being tested, and the DEFINED operator will work as well as alternate syntax<br>&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Advanced_Variable_Declarations.html">Advanced Variable Declarations</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Some commands declare their own special handle types (like GUID). You can use these types to declare variables; however, you can only compare and assign them to variables of the exact same handle type. As a special case, the special variable NULL is compatible with all handle types, and is also the default value of any handle variable not explicitly initialized to something in particular.<br>The special handle types are declared via the NATIVE keyword, which also supports a very simple form of polymorphism.<br>&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Special_Functions_and_Commands.html">Special Functions and Commands</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+The TIMERA and TIMERB variables are special INT functions available to every script. They are incremented by the current frame step whenever the script is running; for backward compatibility, they are measured in milliseconds. You can change their values directly with the SETTIMERA and SETTIMERB commands.<br>The <a href="TIMESTEP.html">TIMESTEP</a> variable is a special FLOAT function available to all scripts; it contains the last time step (typically one or two vertical blanking intervals). The <a href="TIMESTEP.html">TIMESTEP</a> variable is used by the special +@ and -@ operators which automatically multiply the right-hand side by the frame time.<br>The WAIT command accepts a single int parameter which is the number of milliseconds to block the currently running script. WAIT 0 will always block the script for the remainder of the current game frame.<br>Currently the scripting system executes 1000 instructions per frame.  If your script doesnt pause then it will run round and round its  main loop until these are all used up (so stopping any other  scripts running until the next frame). <br>&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Text_Labels.html">Text Labels</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+A TEXT_LABEL is a mutable string buffer which can hold up to 15 characters. Its intended use is for dynamically constructing localization label names or filenames. A TEXT_LABEL can be passed into any command that accepts a string. TEXT_LABEL variables are initialized to an empty string by default.<br>You can also do very limited assignments and append operations to TEXT_LABEL objects. You can assign or append strings or text labels or integer expressions directly to text labels. &nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Enumerations.html">Enumerations</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+You can introduce new enumerants into the language (as typenames): &nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Flow_Control.html">Flow Control</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+Basic decision making is done with the IF statement. &nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Procedures_and_Functions.html">Procedures and Functions</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+The meat of the scripting language is the suite of commands that the game supplies to the designers. These commands are broken down into procedures and functions. The only difference is that procedures don't return a value and therefore cannot be used in expressions; functions do return a value and can be used in expressions or statements.<br>All commands require their parameter list to be enclosed in parentheses, even if they don't take any parameters. This is to remind you that you're making a function call, because otherwise the syntax is indistiguishable from normal variable access. &nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Expressions.html">Expressions</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+The usual arithmetic operators work: +, -, *, /. % is used for modulo.<br>Multiple conditions can be tested at once by using the NOT, AND, and OR operators. You can mix and match them at will, but use parentheses for clarity. ANDALSO and ORELSE are available as boolean short-circuit operators; ANDALSO does not evaluate its right-hand parameter if the left-hand parameter is already false; ORELSE does not evaluate its right-hand parameter if the left-hand parameter is already true.<br>Check for equality with =, and inequality with != or &lt;&gt;.<br>You can use ! for a synonym for the NOT keyword.<br>Vectors can appear in some arithmetic expressions: +, -, *, and /, and unary negation. If one side of a binary expression is a VECTOR, and the other side is a FLOAT, the float is implicitly converted to a VECTOR through replicating the value into x, y, and z. This allows multiplication and division to work like you'd expect, although it will lead to surprising behavior for addition and subtraction!<br>The COUNT_OF operator can be used on enumerant types and array variables. The SIZE_OF operator can be used on any typename or variable to return the size of the object in virtual machine words  (currently four bytes per word).<br>The HASH operator can be used to generate a standard hashcode:<br>INT MODEL = HASH(&quot;PED_SLOW&quot;)<br>It only works on string literals.&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Passing_Parameters_To_Scripts.html">Passing Parameters To Scripts</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+It is possible to pass arbitrary data to a script when starting it up. If you need more than a single parameter, you must place them all into a single STRUCT. For example:<br>&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Operator_Precedence.html">Operator Precedence</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+This is mostly for people with Computer Science degrees who are curious.<br>All expressions are left-associative except for the unary operators, which are right-associative. From highest precedence to lowest: (all operators on the same line have equal precedence)&nbsp;</div></td></tr><tr>
+<td class="Element202" valign="top" width="50%">
+<div class="Element203">
+<a href="Why_a_Custom_Language_.html">Why a Custom Language?</a>&nbsp;</div></td><td class="Element206" valign="top" width="50%">
+<div class="Element207">
+One obvious question is why do we use a custom language instead of an off-the-shelf scripting language. Lua is tiny but requires garbage collection and has untyped variables. Python is just too big. The RAGE scripting language is heavily based upon the time-proven Rockstar North scripting language. It is strongly typed, and requires no runtime memory allocation for the virtual machine itself once a thread is allocated. It is a simple, imperative language that is easy to understand and extend. The virtual machine itself is tiny, with the main loop being less than 300 lines of code.&nbsp;</div></td></tr></table></div></div>
+</div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

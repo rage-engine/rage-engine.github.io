@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Operator Precedence</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Operator Precedence</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+This is mostly for people with Computer Science degrees who are curious.&nbsp;</p>
+<p class="Element10">
+All expressions are left-associative except for the unary operators, which are right-associative. From highest precedence to lowest: (all operators on the same line have equal precedence)</p>
+<ul class="Element630">
+<li class="Element600">NOT and unary negation and unary address (&amp;).</li>
+<li class="Element600">/ %</li>
+<li class="Element600">+ - +@ -@</li>
+<li class="Element600">&lt; &lt;= &gt; &gt;= = &lt;&gt;</li>
+<li class="Element600">&amp; (bitwise and)</li>
+<li class="Element600">^ (bitwise xor)</li>
+<li class="Element600">| (bitwise or)</li>
+<li class="Element600">AND</li>
+<li class="Element600">OR</li>
+</ul><p class="Element10">
+Therefore the expression NOT A OR B AND C evaluates as (NOT A) OR (B AND C), which is probably not obvious to anybody, so make sure you use parentheses.&nbsp;</p>
+<p class="Element10">
+You can get a bitwise NOT by using &quot;val ^ -1&quot;.&nbsp;</p>
+<p class="Element10">
+Note that AND and OR do <strong>not</strong> short-circuit like they do in C++,  unless you specifically request this on the command line (which all current projects do now).&nbsp;</p>
+<p class="Element10">
+You can suppress an unused variable warning with UNUSED_PARAMETER(x) where x is the variable you want the compiler to pretend is still being accessed. This has zero run-time cost. We now flag most attempts to assign variables to themselves since that was what people used to have to do to get rid of the warning.</p></div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Operator Precedence%0ATitle: Operator Precedence');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

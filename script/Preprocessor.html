@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Preprocessor</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Preprocessor</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+There is a very crude preprocessor in the script compiler. It understands #ifdef/#endif and #ifndef/#endif blocks. They may not currently be nested, and #else is not supported either. They check if the symbol (of any type) is defined. The intended use is to allow a crude form of inheritance; you can place a standard event loop in a header file, and you can put default implementations of functions that the user may have overridden (explicitly defined themselves prior to inclusion) within #ifndef blocks.&nbsp;</p>
+<p class="Element10">
+#if is also supported, and differs in that it will issue an error if it doesn't understand the symbol. This is to catch typos where possible. You can also apply the NOT operator to the symbol being tested, and the DEFINED operator will work as well as alternate syntax&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">#IFDEF SIMPLE_MODE // is symbol defined?
+#IF DEFINED SIMPLE_MODE // is symbol defined?
+#IF NOT DEFINED SIMPLE_MODE // is symbol NOT defined?
+#IF DEBUG_LEVEL // does symbol exist and evaluate to nonzero?</pre></div></div>
+</div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Preprocessor%0ATitle: Preprocessor');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

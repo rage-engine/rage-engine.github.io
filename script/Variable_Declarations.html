@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Variable Declarations</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Variable Declarations</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+Note that our lexer is not case-sensitive. You can use GET_ACTOR_POSITION or get_actor_position interchangeably.&nbsp;</p>
+<p class="Element10">
+All variable declarations must start with a typename. The common typenames are:</p>
+<ul class="Element630">
+<li class="Element600"><span class="Element146">INT</span> - Basic integer type (whole numbers only).</li>
+<li class="Element600"><span class="Element146">FLOAT</span> - Basic floating-point type (decimal numbers).</li>
+<li class="Element600"><span class="Element146"><a href="BOOL.html">BOOL</a></span> - A special variable that only holds either TRUE or FALSE. The value of any expression used in IF or WHILE should be a <a href="BOOL.html">BOOL</a>.</li>
+<li class="Element600"><span class="Element146">TEXT_LABEL</span> - A short string up to fifteen letters long. Typically used for referencing a localized string. TEXT_LABEL_3, TEXT_LABEL_7, TEXT_LABEL_15, TEXT_LABEL_23, TEXT_LABEL_31, and TEXT_LABEL_63 also exist. When passing TEXT_LABEL variants around to functions, their size must match exactly; consider using a STRING type instead if you only need to read the text.</li>
+<li class="Element600"><span class="Element146">VECTOR</span> - A structure containing X, Y, and Z fields which represent a floating-point position in space.</li>
+</ul><p class="Element10">
+Any variable declared within a SCRIPT / ENDSCRIPT, PROC / ENDPROC, or FUNC / ENDFUNC block is local and is unique to that particular block (strictly speaking it is unique to the thread owning the script, so if the same script is attached to multiple objects they all have their own local variables).&nbsp;</p>
+<p class="Element10">
+Variables may be declared in a special GLOBALS / ENDGLOBALS block, in which case they are true global variables that are shared amongst all scripts. There can only be one GLOBALS block per script; it is intended to be placed inside a USING file so that all scripts can see the same master list of globals. In fact, there can only be a single GLOBALS block for all scripts in the game; this keeps all globals in a central place and allows the compiler to still assign static addresses.&nbsp;</p>
+<p class="Element10">
+Any variable declared outside any blocks and also not within a GLOBALS / ENDGLOBALS block is still unique to that copy of that script, but is available to any SCRIPT, FUNC, or PROC block after its declaration; this is like a normal member variable in C++.&nbsp;</p>
+<p class="Element10">
+The script language supports basic function and procedure pointers through the use of the TYPEDEF directive and the ampersand operator. To actually call through such a pointer, apply the CALL directive.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">TYPEDEF FUNC INT callback1(INT A,INT B)
+
+TYPEDEF PROC callback2(FLOAT C)
+
+FUNC INT my_callback(INT A,INT B)
+    RETURN A + B
+ENDFUNC
+
+PROC my_callback2(FLOAT A)
+    PRINTFLOAT (A)
+ENDPROC
+    
+SCRIPT
+    callback1 cb1 = &amp;my_callback
+    
+    callback2 cb2 = &amp;my_callback2
+    
+    INT C = CALL cb1(10,20)
+    
+    PRINTINT(C)
+    PRINTNL()
+    
+    CALL cb2(12.34)
+ENDSCRIPT</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+All variables are initialized to zero on creation. You may explicitly initialize any local variable to any valid expression. You can declare more than one variable at once by separating the names with commas. </p><div class="Element13"><div class="Element12"><pre class="Element12">INT A, B // Declare two local variables initialize to zero
+FLOAT C = 1.23 // Declare a local variable and initialize it.
+VECTOR Pos = &lt;&lt; C+2, 5, 2 &gt;&gt; // Note the special syntax for vector literals</pre></div></div>
+<p class="Element10">
+Global and member variables can be initialized as well, but only to constant expressions (if they are integers) or constant numbers (if they are floating-point).&nbsp;</p>
+<p class="Element10">
+When you wish to change the value of a variable after its creation you just assign a new value: </p><div class="Element13"><div class="Element12"><pre class="Element12">A = A + 1
+Pos.y = Pos.y + 9.8</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You cannot assign directly between INT and FLOAT variables. To assign a FLOAT to an INT, call the CEIL, FLOOR, or ROUND function. To assign an INT to a FLOAT, call the TO_FLOAT function.&nbsp;</p>
+<p class="Element10">
+The ++, --, +=, -=, *=, and /= shortcuts from C are available, but they are treated as statements, not expressions. Therefore there is no distinction between preincrement or postincrement (since it is impossible to reference the value in an outer expression) and either form is accepted.&nbsp;</p>
+<p class="Element10">
+You can also use the HASH(&quot;STRING LITERAL&quot;) operator in expressions and enumerant definitions to compute the standard <a href="rage.html">rage</a> string hash of a string literal at compile time.</p></div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Variable Declarations%0ATitle: Variable Declarations');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

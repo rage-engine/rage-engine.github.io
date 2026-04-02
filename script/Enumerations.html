@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Enumerations</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Enumerations</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+You can introduce new enumerants into the language (as typenames): </p><div class="Element13"><div class="Element12"><pre class="Element12">ENUM TypeFlag
+    TF_DISABLED,
+    TF_ENABLED,
+    TF_READY
+ENDENUM</pre></div></div>
+<p class="Element10">
+Enumerants are all at global scope, and are only assignment- compatible with themselves. This is particularly useful for making command calls more type-safe. You can explicitly cast between enumerants and integers, although the syntax is intentionally verbose because it's dangerous if abused: </p><div class="Element13"><div class="Element12"><pre class="Element12">TypeFlag T
+INT I = ENUM_TO_INT(T)
+T = INT_TO_ENUM(TypeFlag, I)</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+Enumerants will usually be supplied by programmers and will match the internal C++ code values, but designers are free to define their own enumerants for clarity as well (for example, for assigning meaningful names to states). Enumerants can be used as array indices and FOR loop control variables and FOR loop initial and final values as well.&nbsp;</p>
+<p class="Element10">
+You can apply the COUNT_OF operator to an enumerant type; the value is one more than the value of the last member of the enumerant.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">ENUM STATE
+    WANDER,
+    ACTIVE,
+    DEAD
+ENDENUM</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+In this case, COUNT_OF(STATE) will be 3.&nbsp;</p>
+<p class="Element10">
+You can also declare a parameter to a FUNC or PROC as an ENUM_TO_INT. This can avoid having to use ENUM_TO_INT in every call of the FUNC or  PROC in some situations but is not done by default to preserve type-safety. Note that the only thing you can do to an ENUM_TO_INT parameter is assign it to a real INT local variable, which is what you should use from then onward. You can also declare that a function accepts a reference to any kind of enumerant or integer via ENUM_TO_INT &amp; syntax.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">PROC SomeProc(ENUM_TO_INT A)
+    INT B = A   // Special case, no conversion required
+ENDPROC</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+It is also possible to forward declare ENUMs and STRUCTs, which is useful for native function definitions or function pointers.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">FORWARD ENUM SPECIAL_FLAGS
+FORWARD STRUCT SPECIAL_STRUCT
+
+NATIVE PROC SET_SPECIAL_FLAGS(SPECIAL_FLAGS SF)
+
+STRUCT SPECIAL_STRUCT
+  INT SPECIAL_INT
+  <a href="BOOL.html">BOOL</a> SPECIAL_BOOL
+ENDSTRUCT</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+Anywhere you can specify ENUM you can also specify STRICT_ENUM; this is a variation of enumerants that doesn't automatically promote to integer in many situations. In particular, you cannot use binary operators like OR on it, which is useful for cases where the enumerant does not represent a bitmask and you don't want people accidentally attempting to use it that way.&nbsp;</p>
+<p class="Element10">
+There is a final variation for enumerants: HASH_ENUM or STRICT_HASH_ENUM. The only difference between these and their non-HASH versions is that if you don't explicitly specify a value for an enumerant, it will default to the hash of its own name instead of the previous enumerant value plus one.&nbsp;</p>
+<p class="Element10">
+You may also declare any PROC or FUNC to accept a parameter of type STRINGHASH. Under the hood this is just an integer, but can only be copied or passed around, not directly manipulated. If you pass a string literal to a subprogram expecting a STRINGHASH, the string is hashed at compile time just like with the HASH operator. If you pass in a STRING or TEXT_LABEL, the compiler emits an opcode that causes the hash code to be generated at runtime before being passed down.</p></div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Enumerations%0ATitle: Enumerations');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

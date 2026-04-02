@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Special Functions and Commands</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Special Functions and Commands</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+The TIMERA and TIMERB variables are special INT functions available to every script. They are incremented by the current frame step whenever the script is running; for backward compatibility, they are measured in milliseconds. You can change their values directly with the SETTIMERA and SETTIMERB commands.&nbsp;</p>
+<p class="Element10">
+The <a href="TIMESTEP.html">TIMESTEP</a> variable is a special FLOAT function available to all scripts; it contains the last time step (typically one or two vertical blanking intervals). The <a href="TIMESTEP.html">TIMESTEP</a> variable is used by the special +@ and -@ operators which automatically multiply the right-hand side by the frame time.&nbsp;</p>
+<p class="Element10">
+The WAIT command accepts a single int parameter which is the number of milliseconds to block the currently running script. WAIT 0 will always block the script for the remainder of the current game frame.&nbsp;</p>
+<p class="Element10">
+Currently the scripting system executes 1000 instructions per frame.  If your script doesnt pause then it will run round and round its  main loop until these are all used up (so stopping any other  scripts running until the next frame). &nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">script
+    //Main loop
+    WHILE true
+        // Do My Stuff Please Mr Script Engine
+        WAIT 0
+    ENDWHILE
+endscript</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can also wait at any other point in the script.&nbsp;</p>
+<p class="Element10">
+In order to use the TIMERA, TIMERB, SETTIMERA, SETTIMERB, and WAIT commands, you must have an appropriate USING statement in your declaration section. For RDR2 this is&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">USING &quot;../../scripting/builtins.sc&quot;</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+As mentioned elsewhere, NULL is a special variable which is compatible with all handle types.&nbsp;</p>
+<p class="Element10">
+Basic exception handling (one level only, intended for restarts and such) is also available. CATCH is a builtin function which returns -1 the first time you call it; internally it takes a snapshot of the current thread location (stack pointer, etc). When you later execute the THROW statement (either via THROW on its own, which does an implicit THROW(-1), or with an explicit expression passed in) the virtual machine pops back to the CATCH function except that it returns whatever THROW gave it.&nbsp;</p>
+<p class="Element10">
+This is more general than GOTO because it works even deep inside user procedures and functions, and it can also be triggered by the game engine itself. It's intended for things like event restart.&nbsp;</p>
+<p class="Element10">
+Each script can only have one active CATCH, they will not nest.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">SCRIPT
+    DO_INITIAL_SETUP()
+    
+    INT STATE = CATCH
+    IF STATE = 123
+        PRINTSTRING(&quot;Did a restart?n&quot;)
+    ENDIF
+    
+    WHILE TRUE
+        THROW(123)
+    ENDWHILE
+ENDSCRIPT</pre></div></div>
+</div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Special Functions and Commands%0ATitle: Special Functions and Commands');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

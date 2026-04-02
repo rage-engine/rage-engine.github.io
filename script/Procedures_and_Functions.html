@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Procedures and Functions</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Procedures and Functions</div>
+<div class="Element7">
+<a href="User_Manual.html">User Manual</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+The meat of the scripting language is the suite of commands that the game supplies to the designers. These commands are broken down into procedures and functions. The only difference is that procedures don't return a value and therefore cannot be used in expressions; functions do return a value and can be used in expressions or statements.&nbsp;</p>
+<p class="Element10">
+All commands require their parameter list to be enclosed in parentheses, even if they don't take any parameters. This is to remind you that you're making a function call, because otherwise the syntax is indistiguishable from normal variable access. </p><div class="Element13"><div class="Element12"><pre class="Element12">FLOAT T = <a href="TIMESTEP.html">TIMESTEP</a>()
+FLOAT Angle = ATAN2(Y,X)
+FLOAT Mag = SQRT (X*X + Y*Y + Z*Z)
+CREATE_ACTOR(SomeActor,SomePosition)</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can declare your own procedures and functions and call them from your code. </p><div class="Element13"><div class="Element12"><pre class="Element12">PROC MyFunction(INT A,VECTOR B,FLOAT &amp;C)
+    IF (A &gt; 0)
+        C = VMAG(B)
+    ELSE
+        C = 0
+    ENDIF
+ENDPROC
+
+FUNC VECTOR VDIFF(VECTOR A, VECTOR B)
+    VECTOR V = A - B
+    RETURN V
+ENDFUNC</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can pass parameters by value (like A and B) or by reference (like C). When you pass a value by reference, any changes made to the formal parameter will be immediately reflected in the actual value of the variable. When you pass a value by value, any changes made to the formal parameter affect only that copy.&nbsp;</p>
+<p class="Element10">
+When you pass an array to a function, the size of the array must match. As a special exception, if you pass the array by reference and declare the last dimension of the array in the parameter list as having no size:&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">FUNC INT ADDER(INT &amp;someArray[])</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+or&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">PROC ADDERMULTI(INT &amp;someArray[3][3][])</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+then the type-checking is relaxed and you can pass an arbitrarily-sized array into the command. Internally the virtual machine remembers the size of every array in a hidden count at the head of that array, so runtime range checking still works even with dynamic arrays.&nbsp;</p>
+<p class="Element10">
+You can also declare any PROC or FUNC as accepting default parameters. This should work for INT, FLOAT, ENUM, and <a href="BOOL.html">BOOL</a> types. Once you declare a default parameter, any parameters after it must have a default as well. This is experimental code, so the type checking isn't particularly rigorous -- you can mix up enumerant types in particular and it won't catch it. When calling a subprogram that has default parameters, you can always substitute the keyword DEFAULT in place of that parameter to explicitly request its default value; this is useful when there are multiple default parameters and you need to modify the second one while leaving the first one unchanged.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">FUNC INT ADDER(INT A,INT B = 1)
+FUNC FLOAT FADDER(FLOAT A,FLOAT B = 1.0)
+FUNC FLOAT FADDER(FLOAT A,FLOAT B = 1)  // BAD!</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can declare a PROC or FUNC as DEBUGONLY which will cause it to be removed from the final build of the game. If you apply this to a FUNC that returns INT, the function will act as if it simply returned zero if the value is assigned anywhere. It can only be used on a FUNC that returns something other than an INT if the value is never used.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">DEBUGONLY PROC PRINT_STATUS(STRING A)
+DEBUGONLY FUNC INT GET_DEBUG_STATUS()</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+There is also limited support for variable arguements in native functions.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">NATIVE PROC PRINTLN(VARARGS)
+NATIVE FUNC INT ADD_MANY(VARARGS)</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+Only basic types -- INT, <a href="BOOL.html">BOOL</a>, ENUM, STRING, text labels, and  VECTORS are supported. On the C++ side, there are macros documented in <a href="rage.html">rage</a>/script/src/script/varargs.h which allow you to determine the runtime type of a given parameter. Up to 16 parameters are supported.&nbsp;</p>
+<p class="Element10">
+You may also specify VARARGS1, VARARGS2, or VARARGS3 to indicate that the subprogram must accept at least one, two or three parameters or else the compiler will issue a diagnostic.</p></div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Group');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgGroup">Group</a></div>
+<div id="divGroup">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="User_Manual.html">User Manual</a></p></div>
+</div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="User_Manual.html">User Manual</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Procedures and Functions%0ATitle: Procedures and Functions');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

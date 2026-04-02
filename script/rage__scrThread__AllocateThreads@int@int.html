@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>scrThread::AllocateThreads Method </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+scrThread::AllocateThreads Method </div>
+<div class="Element7">
+<a href="rage__scrThread.html">scrThread Class</a></div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+Reserve space for fixed number of threads</p></div>
+</div>
+<div class="Element99">
+C++</div>
+<div class="Element101"><div class="Element100"><pre class="Element100"><strong>public</strong>: <strong>static</strong> <strong>void</strong> AllocateThreads(
+    <strong>int</strong> count, 
+    <strong>int</strong> stackSize = c_DefaultStackSize
+);</pre></div></div>
+<div class="Section1000004">
+Parameters</div>
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<div class="Element248">
+<div class="Element249">
+count</div>
+</div>
+<div class="Element250">
+<div class="Element251">
+Maximum number of threads we will support simultaneously</div>
+</div>
+<div class="Element248">
+<div class="Element249">
+stackSize</div>
+</div>
+<div class="Element250">
+<div class="Element251">
+Default stack size to allocate for each thread. Set to zero to allocate multiple stack sizes instead.</div>
+</div>
+</p></div>
+</div>
+<div class="Element14">
+Notes</div>
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+Reimplement this in a subclass and call that version if you subclass the script thread.</p></div>
+</div>
+<div class="Element14">
+<a onclick="toggleVisibilityStored('Class');" class="a_Element14"><img src="sectionminus.png" border="0" alt="sectionminus.png" id="imgClass">Class</a></div>
+<div id="divClass">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+<a href="rage__scrThread.html">scrThread Class</a></p></div>
+</div>
+</div>
+<div class="Element14">
+File</div>
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+thread.h</p></div>
+</div>
+<div class="Element14">
+Links</div>
+<div class="Element11">
+<div class="Element10">
+<a href="rage__scrThread.html">scrThread Class</a></div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: rage::scrThread::AllocateThreads@int@int%0ATitle: scrThread::AllocateThreads Method ');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>

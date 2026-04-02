@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Programming Manual</title>
+<link rel=icon href=rockstar_north_logo.ico>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta name="generator" content="Doc-O-Matic" />
+    <meta name="save" content="history" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <link rel="STYLESHEET" href="default.css" type="text/css" />
+
+<script type="text/javascript" src="scripts.js"></script>
+<xml>
+    <MSHelp:Attr Name="Information Type" Value="Orientation"/>
+    <MSHelp:Attr Name="Information Type" Value="Reference"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar SD"/>
+    <MSHelp:Attr Name="DocSet" Value="Rockstar - RAGE"/>
+    <MSHelp:Attr Name="TargetOS" Value="Windows"/>
+    <MSHelp:Attr Name="Locale" Value="kbEnglish"/>    
+    <MSHelp:Attr Name="rockstar" Value="sd"/>
+    <MSHelp:Attr Name="rockstarproject" Value="rage"/>
+    <MSHelp:Attr Name="LinkGroup" Value="RockstarHelp"/>
+</xml>
+</head>
+<body class="Element700" onload="onBodyLoad();" onmousedown="onBodyMouseDown();">
+<div id="persistenceDiv" style="display:none; behavior:url(#default#userData);"></div>
+
+<!-- Begin Popups -->
+
+<!-- End Popups -->
+
+<!-- Begin Page Header -->
+<div class="Element710" id="areafixed">
+<div class="Element92">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="50%">
+<div class="Element1">
+<img src="treelogo.jpg" border="0" alt=""> script Documentation</div>
+</td><td width="50%">
+<div class="Element2">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table><div class="Element5">
+Programming Manual</div>
+<div class="Element730">
+<a href="#" onclick="showAllElements();">Show All</a></div>
+</div>
+</div>
+
+<!-- End Page Header -->
+
+<!-- Begin Client Area -->
+<div class="Element720" id="areascroll">
+<div class="Element721">
+
+<!-- Begin Page Content -->
+<div class="Element58">
+<div class="Element11">
+<div class="Element10">
+<p class="Element10">
+This section is intended for use by programmers who are adding new commands to the script language itself.&nbsp;</p>
+<p class="Element10">
+You declare new commands (where a command is either a function or a procedure) using the NATIVE directive. </p><div class="Element13"><div class="Element12"><pre class="Element12">NATIVE FUNC FLOAT ABS(FLOAT F)
+NATIVE PROC PRINTSTRING(STRING S)
+NATIVE FUNC FLOAT ATAN2(FLOAT Y,FLOAT X)</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can mark a NATIVE PROC or FUNC DEBUGONLY as well, just like you can user-supplied subprograms: </p><div class="Element13"><div class="Element12"><pre class="Element12">NATIVE DEBUGONLY FUNC IS_DEBUG_HUD_ENABLED()
+NATIVE DEBUGONLY PROC PRINTSTRING(STRING S)</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+You can also introduce new handle types into the language with a variant of the NATIVE syntax: </p><div class="Element13"><div class="Element12"><pre class="Element12">NATIVE SPRITE
+NATIVE FUNC SPRITE CREATE_SPRITE(STRING Filename)</pre></div></div>
+<p class="Element10">
+The handle types are compatible only with themselves, and help catch more potential problems at compile time.&nbsp;</p>
+<p class="Element10">
+You associate the run-time support for a script command by calling <span class="Element146">scrThread::RegisterCommand(commandName,funcPtr)</span> where <span class="Element146">commandName</span> should match the name of the function in the NATIVE declaration. The compiler and the <span class="Element146">RegisterCommand</span> both use the same hashing algorithm so the names will match up.&nbsp;</p>
+<p class="Element10">
+The function should be void, accepting a reference to a non-const <span class="Element146">scrThread::<a href="Info.html">Info</a></span> object. See the code for specific details and examples, but you basically pull the <span class="Element146">Param</span> values out of the array, operate on them, and then set the <span class="Element146">Return</span> value if necessary. You can also modify the state of the thread so that it will become blocked and return immediately to higher-level code. A script that is blocked by a command will immediately re-execute that command the next time it gets scheduled.&nbsp;</p>
+<p class="Element10">
+There are also some templated wrapper functions in <span class="Element146">wrapper.h</span> that can simplify integration.&nbsp;</p>
+<p class="Element10">
+If you want to pass parameters to a script at startup like you can with the builting <span class="Element146">START_NEW_SCRIPT_WITH_ARGS</span> command, just pack the data into a struct matching the script engine's view of the data, and pass the structure into CreateThread. The size here should be in bytes, not virtual machine words. Keep in mind that VECTOR types in the scripting language are not aligned or padded, so you probably want to use a <a href="scrVector.html">scrVector</a> instead. You can use a scrTextLabel wherever a TEXT_LABEL would be used. If you want to pass in an array of objects, remember that the virtual machine has a hidden word at the start of every array which contains the count of elements in that array.&nbsp;</p>
+<p class="Element10">
+Also note that a <a href="BOOL.html">BOOL</a> in the scripting language is the same as an INT, so it's not compatible with a C++ bool, which is only a byte.&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">STRUCT MyArgs
+    TEXT_LABEL Name
+    VECTOR EndPoints[2]
+ENDSTRUCT</pre></div></div>
+<p class="Element10">
+&nbsp;</p>
+<p class="Element10">
+would translate to:&nbsp;</p>
+<p class="Element10">
+&nbsp;</p><div class="Element13"><div class="Element12"><pre class="Element12">struct c__MyArgs {
+    scrTextLabel Name;
+    int EndPoints_Count;
+    <a href="scrVector.html">scrVector</a> EndPoints[2];
+};
+
+c_MyArgs args;
+safecpy(args.Name,some_name,sizeof(args.Name));
+args.EndPoints_Count = NELEM(args.EndPoints);
+args.EndPoints[0] = some_Vector3;
+args.EndPoints[1] = some_other_Vector3;</pre></div></div>
+</div>
+</div>
+</div>
+<!-- End Page Content -->
+
+<!-- Begin Page Footer -->
+<div class="Element93">
+<table width="100%" cellspacing="0" cellpadding="0">
+<tr><td width="100%">
+<div class="Element97">
+<a href="#" onclick="sendFeedback('', 'Documentation Feedback', 'Project: script Documentation%0ATopic ID: Programming Manual%0ATitle: Programming Manual');"> Send comments on this topic. </a></div>
+</td></tr><tr><td width="100%">
+<div class="Element3">
+<img src="rslogo.jpg" border="0" alt=""> Copyright (c) 2003-2008 Rockstar San Diego. All rights reserved.</div>
+</td></tr><tr><td width="100%">
+<div class="Element4">
+<a href="contents.html">Contents</a> | <a href="index.html">Index</a></div>
+</td></tr></table></div>
+
+<!-- End Page Footer -->
+</div>
+</div>
+
+<!-- End Client Area -->
+</body></html>
